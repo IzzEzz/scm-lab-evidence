@@ -1,0 +1,8 @@
+## Q1. How do Issues and pull requests together support change control?
+An Issue records why a change is needed and what counts as done, through its context and acceptance criteria. A pull request then holds the actual change, the review discussion and the merge. By writing "Closes #1" in pull request #2 and "refs #1" in my commit message, the change was linked to its reason, and GitHub closed the issue automatically when the PR was merged. This means anyone can trace any change on main back to the request that caused it and the review that approved it.
+
+## Q2. Why did the conflict in Part 4 happen, and how could a team reduce such conflicts?
+The conflict happened because branch-a and branch-b were both created from the same commit on main and both changed the same line in session2/conflict-demo.md to different values (staging and production). After branch-a was merged, Git could not decide automatically which version of that line was correct, so I had to choose the final content myself. A team can reduce conflicts by pulling from main often, keeping branches small and short-lived, merging frequently, and communicating so that two people do not edit the same lines at the same time.
+
+## Q3. What would be lost if people merged straight into main without a pull request?
+Without a pull request there would be no review step, so mistakes could reach main without anyone else checking them. There would also be no record of the discussion, the reviewer, or the link between the change and its Issue, which makes changes much harder to trace later. Main could also become unstable, because unfinished or untested work would go directly into the version everyone else depends on.
